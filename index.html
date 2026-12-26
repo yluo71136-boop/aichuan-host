@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="referrer" content="no-referrer">
+  <title>Aichuan Host</title>
+  <link rel="stylesheet" href="/screen.css">
+  <script src="/screen.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1><svg aria-hidden="true" viewBox="0 0 120 120">
+      <defs>
+        <g id="petal">
+          <path d="M60 60C8 57 23 4 54 8C80 11 73 47 60 60Z" fill="currentColor" fill-opacity=".26" stroke="currentColor"/>
+          <path d="M60 60Q42 38 54 8Q72 27 60 60" fill="currentColor" fill-opacity=".62"/>
+        </g>
+        <g id="flower">
+          <use href="#petal"/><use href="#petal" transform="rotate(72 60 60)"/>
+          <use href="#petal" transform="rotate(144 60 60)"/><use href="#petal" transform="rotate(216 60 60)"/>
+          <use href="#petal" transform="rotate(288 60 60)"/>
+          <circle cx="60" cy="60" r="6" fill="#fff8ec"/>
+        </g>
+      </defs>
+      <use href="#flower"/>
+    </svg>Aichuan Host</h1>
+    <span class="mode">本机模拟</span>
+  </header>
+  <main>
+    <nav aria-label="会话管理">
+      <div class="picker"><select id="thread" disabled aria-label="切换会话"><option>读取会话中…</option></select>
+        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>
+      </div>
+      <button type="button" id="new" disabled>＋ 新会话</button>
+      <button type="button" id="read" aria-label="重新读取会话" title="重新读取会话">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M21 4v6h-6M21 10A9 9 0 1 0 20 16"/>
+        </svg>
+      </button>
+    </nav>
+    <section id="empty" hidden>
+      <svg viewBox="0 0 200 160" class="bloom" aria-hidden="true">
+        <ellipse cx="100" cy="80" rx="99" ry="29" fill="none" stroke="#d6ad9b" transform="rotate(-29 100 80)"/>
+        <use href="#flower" x="40" y="20"/>
+        <path d="M174 17q0 10 9 10-9 0-9 10 0-10-9-10 9 0 9-10M27 117q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7" fill="#a77950"/>
+      </svg>
+      <h2>留一个暗号吧</h2>
+      <p>发出暗号后，重新打开这段对话，<br>再问问它还记不记得。</p>
+    </section>
+    <section id="chat" role="log" aria-label="当前会话" tabindex="0"></section>
+    <div id="alert" role="alert" hidden></div>
+    <form autocomplete="off">
+      <button type="button" id="sample" hidden></button>
+      <div class="composer">
+        <textarea id="message" rows="2" enterkeyhint="send" spellcheck="false" aria-describedby="privacy" maxlength="600" disabled placeholder="写一句测试消息…" aria-label="测试消息"></textarea>
+        <button id="send" disabled type="submit">发送</button>
+      </div>
+      <p class="note" id="privacy">消息保存在本机 · 未连接模型 · 请用虚构内容</p>
+    </form>
+  </main>
+</body>
+</html>
